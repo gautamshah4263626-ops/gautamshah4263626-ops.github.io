@@ -693,7 +693,7 @@ window.onRewardedAd=function(ok){adBusy=false;adLast=Date.now();
 
 /* ========== ONLINE LEADERBOARD (Firebase Realtime Database, free) ==========
  Paste your Firebase Realtime Database URL below, e.g. "https://your-app-default-rtdb.firebaseio.com" */
-const DB_URL="";
+const DB_URL="https://nexbrain-games-8acba-default-rtdb.asia-southeast1.firebasedatabase.app";
 const dbu=()=>DB_URL.replace(/\/$/,"");
 function esc(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function pid(){if(USER)return USER.uid;try{let x=localStorage.getItem("nex_pid");if(!x){x="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("nex_pid",x)}return x}catch(e){return "guest"}}

@@ -227,7 +227,7 @@ function notifCount(p){return (p.day!==today()?1:0)+(p.spin!==today()?1:0)+(clea
 function bigPh(){const p=photo();return p?`<img class="big-ph" src="${p}" alt="">`:`<div class="big-ph">🧑</div>`}
 function navHTML(a){const it=[["home","🏠","Home","home()"],["lb","🏆","Leaderboard","board()"],["ach","🏅","Achievements","achievements()"],["pro","👤","Profile","profile()"]];
  return `<div id="nav">`+it.map(x=>`<div class="${x[0]===a?'on':''}" onclick="${x[3]}"><span>${x[1]}</span>${x[2]}</div>`).join("")+`</div>`}
-function addNav(a){const o=document.getElementById("nav");if(o)o.remove();app.insertAdjacentHTML("beforeend",navHTML(a))}
+function addNav(a){try{const ab=document.getElementById("about-game");if(ab)ab.style.display=a==="home"?"block":"none"}catch(e){}const o=document.getElementById("nav");if(o)o.remove();app.insertAdjacentHTML("beforeend",navHTML(a))}
 function quick(k,v){cfg[k]=v;startGame()}
 function board(){board0();addNav("lb")}
 async function boardOnline0(){await boardOnline0();addNav("lb")}
@@ -288,7 +288,7 @@ function profile(){const p=load(),x=xpInfo(p);
  addNav("pro")}
 
 /* ========== GAME ========== */
-async function startGame(){
+async function startGame(){try{document.getElementById('about-game').style.display='none'}catch(e){}
  S={used:[],i:0,you:0,ai:0,right:0,streak:0,wrongStreak:0,level:cfg.diff==="smart"?(ageG()==="kid"?"easy":"medium"):cfg.diff,online:[],note:"",coins:0,bet:0};
  {const p=load();const b=Number(cfg.bet)||0;if(cfg.mode!=="teacher"&&b>0&&!isKid()&&p.coins>=b){p.coins-=b;save(p);S.bet=b}}
  if(FIX)S.fixed=chSet(FIX.seed);

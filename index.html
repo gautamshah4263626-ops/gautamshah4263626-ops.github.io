@@ -709,7 +709,7 @@ async function boardOnline(){
   const j=(await r.json())||{};
   const me=pid();
   const l=Object.entries(j).map(([k,v])=>Object.assign({k:k},v)).filter(x=>typeof x.pts==="number").sort((a,b)=>b.pts-a.pts).slice(0,10);
-  app.innerHTML=`<h1>🌍 Online</h1><div class="card">`+(l.length?l.map((x,i)=>`<div class="opt" style="cursor:default;${x.k===me?'border-color:var(--cyan)':''}">${["🥇","🥈","🥉"][i]||(i+1)+"."} <b>${esc(x.n)}</b> — ${x.pts} pts <small>(${x.g||0})</small></div>`).join(""):"—")+`</div><button class="btn" onclick="boardOnline()">🔄</button><button class="btn sec" onclick="board()">←</button>`;
+  app.innerHTML=`<h1>🌍 Online</h1><div class="card">`+(l.length?l.map((x,i)=>`<div class="opt" style="cursor:default;${x.k===me?'border-color:var(--cyan)':''}">${["🥇","🥈","🥉"][i]||(i+1)+"."} <b>${esc(x.n)}</b> — ${x.pts} pts <small>(${x.g||0})</small></div>`).join(""):"—")+`</div><button class="btn" onclick="boardOnline()">🔄 Refresh</button><button class="btn sec" onclick="board()">← Back</button>`;
  }catch(e){app.innerHTML=`<h1>🌍 Online</h1><div class="card"><div class="exp">${t('offl')}</div></div><button class="btn sec" onclick="board()">←</button>`}
 }
 

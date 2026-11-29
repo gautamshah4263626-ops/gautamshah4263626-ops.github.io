@@ -141,7 +141,7 @@ small{color:var(--mut)}
 <section id="about-game" style="max-width:720px;margin:24px auto 110px;padding:0 18px;color:#9fb0d8;font:14px/1.7 system-ui,sans-serif">
 <h2 style="color:#cfe3ff;font-size:18px">About AI QUIZ BATTLE</h2>
 <p>AI QUIZ BATTLE is a free online quiz game for kids, teens and adults. Play against the AI character NEXbrain in Hindi, English or Nepali, answer questions from General Knowledge, Science, Maths, English, Photo Quiz and Kids Fun, and earn coins as you learn. The game has more than 1,200 questions, 100 levels, a Smart Learning Report that shows your weak topics, bookmarks for favourite questions and exam practice packs for Loksewa, SEE and NEB students.</p>
-<p>Every answer comes with a short explanation, so you learn something new in each round. Kids Mode keeps online features switched off for children aged 6 to 12.</p>
+<p>Every answer comes with a short explanation, so you learn something new in each round. Everyone can play together, and parents can switch on Kids Safe Mode for children aged 6 to 12, which keeps online features switched off.</p>
 <p><a href="learn.html" style="color:#38d6ff">Learning guides</a> · <a href="how-to-play.html" style="color:#38d6ff">How to play</a> · <a href="study-tips.html" style="color:#38d6ff">Study tips</a> · <a href="faq.html" style="color:#38d6ff">FAQ</a></p>
 </section>
 <script>
@@ -585,19 +585,16 @@ function setAge(g){try{localStorage.setItem("nex_age",g)}catch(e){}
  if(g==="kid"){cfg.bet="0";cfg.online=false;cfg.diff="easy";cfg.cat="kids"}else{cfg.diff="smart";if(cfg.cat==="kids")cfg.cat="all"}
  if(window.__adReset)window.__adReset();loadGA()}
 function pickAge(g){setAge(g);home();checkCh()}
-function ageChips(){const A=[["kid","🧒 Kids 6–12"],["teen","🧑 Teens 13–17"],["adult","🧑‍🦱 Adults 18+"]];
- return `<div class="row">`+A.map(a=>`<div class="chip ${ageG()===a[0]?'on':''}" onclick="setAge('${a[0]}');settings()">${a[1]}</div>`).join("")+`</div>`}
+function ageChips(){const A=[["teen","👥 Everyone"],["kid","🧒 Kids Safe Mode"]];
+ return `<div class="row">`+A.map(a=>`<div class="chip ${(ageG()==="kid")===(a[0]==="kid")?'on':''}" onclick="setAge('${a[0]}');settings()">${a[1]}</div>`).join("")+`</div><div class="tag" style="margin-top:6px">Kids Safe Mode: easy questions, no online features, no analytics. For ages 6–12 (parents can switch it on).</div>`}
 function ageScreen(){
- const q={hi:"कौन खेल रहा है?",en:"Who is playing?",ne:"को खेल्दैछ?"}[cfg.lang];
- const note={hi:"बच्चों के लिए अतिरिक्त सुरक्षा चालू रहती है। छोटे बच्चे माता-पिता के साथ चुनें।",en:"Kids get extra protection. Young children should choose with a parent.",ne:"बालबालिकाका लागि अतिरिक्त सुरक्षा चालु हुन्छ। साना बालबालिकाले अभिभावकसँग छान्नुहोस्।"}[cfg.lang];
+ const q={hi:"सभी उम्र के लोग साथ खेलें! भाषा चुनें:",en:"All ages play together! Choose your language:",ne:"सबै उमेरका मानिस सँगै खेल्न सक्छन्! भाषा छान्नुहोस्:"}[cfg.lang];
+ const go={hi:"▶ खेलना शुरू करो",en:"▶ Start Playing",ne:"▶ खेल सुरु गर्नुहोस्"}[cfg.lang];
+ const note={hi:"छोटे बच्चों के लिए Settings में 'Kids Safe Mode' चालू कर सकते हैं।",en:"For young children, parents can turn on 'Kids Safe Mode' in Settings.",ne:"साना बालबालिकाका लागि Settings मा 'Kids Safe Mode' खोल्न सकिन्छ।"}[cfg.lang];
  app.innerHTML=`<div class="hero"><h1>AI QUIZ <span>BATTLE</span></h1></div>
  <div class="card"><div class="nex">${avatar()}<div class="bubble">${q}</div></div></div>
- <div class="tiles" style="grid-template-columns:1fr">
- <div class="tile t-med" onclick="pickAge('kid')"><span class="ic">🧒</span>Kids<small>6–12</small></div>
- <div class="tile t-easy" onclick="pickAge('teen')"><span class="ic">🧑</span>Teens<small>13–17</small></div>
- <div class="tile t-tea" onclick="pickAge('adult')"><span class="ic">🧑‍🦱</span>Adults<small>18+</small></div></div>
- <div class="tag">${note}</div>
- <div class="row" style="justify-content:center">`+["hi","en","ne"].map(l=>`<div class="chip ${cfg.lang===l?'on':''}" onclick="cfg.lang='${l}';ageScreen()">${{hi:"हिन्दी",en:"English",ne:"नेपाली"}[l]}</div>`).join("")+`</div>`}
+ <div class="row" style="justify-content:center">`+["hi","en","ne"].map(l=>`<div class="chip ${cfg.lang===l?'on':''}" onclick="cfg.lang='${l}';ageScreen()">${{hi:"हिन्दी",en:"English",ne:"नेपाली"}[l]}</div>`).join("")+`</div>
+ <button class="btn" onclick="pickAge('teen')">${go}</button><div class="tag">${note}</div>`}
 
 /* ========== LEVELS ========== */
 let LV=null,CFG0=null,FIX=null,PSET=null,PENDING_CH=null,SURV=false,LASTR=null,DEFER_PWA=null;const EX=["lok","see","neb"];
